@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../utils/constants.dart';
+import 'app_icon_badge.dart';
 
 /// Reusable home dashboard tile used to open a feature screen.
 class DashboardCard extends StatelessWidget {
@@ -28,15 +28,13 @@ class DashboardCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              CircleAvatar(
-                backgroundColor: AppColors.blush.withValues(alpha: 0.12),
-                foregroundColor: AppColors.blush,
-                child: Icon(icon),
-              ),
+              AppIconBadge(icon: icon),
               const Spacer(),
               Text(
                 title,
                 style: Theme.of(context).textTheme.titleMedium,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
               ),
               const SizedBox(height: 4),
               Text(

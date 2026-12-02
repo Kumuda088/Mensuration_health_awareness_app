@@ -14,6 +14,11 @@ void main() {
     );
 
     expect(find.text('Log Period'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Period Tracking'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Period Tracking'), findsOneWidget);
   });
 }

@@ -22,23 +22,30 @@ class PrivacyScreen extends StatelessWidget {
             ),
             InsightCard(
               icon: Icons.lock_outline,
+              title: 'Private to your account',
+              message:
+                  'Period and symptom records are stored only under your authenticated user ID in Firestore. Another signed-in user cannot read or change your logs.',
+            ),
+            SizedBox(height: 12),
+            InsightCard(
+              icon: Icons.verified_user_outlined,
               title: 'Account security',
               message:
-                  'Login uses Firebase Authentication with email and password. We do not show or store passwords in the app.',
+                  'Login uses Firebase Authentication with email and password. The app does not display or store your password.',
             ),
             SizedBox(height: 12),
             InsightCard(
               icon: Icons.cloud_outlined,
-              title: 'What will be stored',
+              title: 'What is stored',
               message:
-                  'Your name and email are saved in your user profile. Period and symptom logs will be stored under your account when those features are connected.',
+                  'Your profile stores name and email. Period dates, symptom logs, and reminders are saved in collections under your user document.',
             ),
             SizedBox(height: 12),
             InsightCard(
               icon: Icons.visibility_off_outlined,
               title: 'What we do not do',
               message:
-                  'This app does not sell your health data. Educational content is general and is not a medical diagnosis.',
+                  'This app does not sell your health data. Education and tips are general information and are not a medical diagnosis.',
             ),
           ],
         ),

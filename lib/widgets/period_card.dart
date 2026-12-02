@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../models/period_model.dart';
+import '../utils/constants.dart';
 import '../utils/date_utils.dart';
+import 'app_icon_badge.dart';
 
 /// Card used on period history lists.
 class PeriodCard extends StatelessWidget {
@@ -26,19 +28,23 @@ class PeriodCard extends StatelessWidget {
     return Card(
       child: ListTile(
         onTap: onTap,
-        leading: const Icon(Icons.calendar_month_outlined),
+        contentPadding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+        leading: const AppIconBadge(icon: Icons.water_drop_outlined),
         title: Text('Started ${AppDateUtils.formatDate(period.startDate)}'),
-        subtitle: Text(
-          'Ended: $endText'
-          '${duration == null ? '' : '\n$duration days'}',
+        subtitle: Padding(
+          padding: const EdgeInsets.only(top: 4),
+          child: Text(
+            'Ended $endText'
+            '${duration == null ? '' : '  ·  $duration days'}',
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
         ),
-        isThreeLine: duration != null,
         trailing: onDelete == null
             ? null
             : IconButton(
                 tooltip: 'Delete period',
                 onPressed: onDelete,
-                icon: const Icon(Icons.delete_outline),
+                icon: const Icon(Icons.delete_outline, color: AppColors.muted),
               ),
       ),
     );

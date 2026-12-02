@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 import '../models/period_model.dart';
+import '../models/reminder_model.dart';
 import '../models/symptom_model.dart';
 
 /// Cloud Firestore helpers. Period data is always scoped to the signed-in user.
@@ -26,6 +27,11 @@ class FirestoreService {
   CollectionReference<Map<String, dynamic>> _periodsCollection() {
     final uid = _currentUid();
     return _firestore.collection('users').doc(uid).collection('periods');
+  }
+
+  CollectionReference<Map<String, dynamic>> _remindersCollection() {
+    final uid = _currentUid();
+    return _firestore.collection('users').doc(uid).collection('reminders');
   }
 
   CollectionReference<Map<String, dynamic>> _symptomsCollection() {
@@ -53,6 +59,12 @@ class FirestoreService {
       {'name': name},
       SetOptions(merge: true),
     );
+  }
+
+  Future<Map<String, dynamic>?> getCurrentUserProfile() async {
+    final uid = _currentUid();
+    final snapshot = await _firestore.collection('users').doc(uid).get();
+    return snapshot.data();
   }
 
   Future<void> savePeriod({
@@ -133,6 +145,67 @@ class FirestoreService {
 
   Future<void> deleteSymptom(String symptomId) async {
     await _symptomsCollection().doc(symptomId).delete();
+  }
+
+  Future<String> saveReminder({
+    required String title,
+    required DateTime date,
+    required String time,
+    required bool enabled,
+  }) async {
+    final doc = await _remindersCollection().add({
+      'title': title.trim(),
+      'date': Timestamp.fromDate(DateTime(date.year, date.month, date.day)),
+      'time': time,
+      'enabled': enabled,
+      'createdAt': FieldValue.serverTimestamp(),
+    });
+    return doc.id;
+  }
+
+  Future<List<ReminderModel>> getReminders() async {
+    final uid = _currentUid();
+    final snapshot = await _remindersCollection()
+        .orderBy('date', descending: false)
+        .get();
+
+    return snapshot.docs.map((doc) {
+      final data = doc.data();
+      return ReminderModel(
+        id: doc.id,
+        userId: uid,
+        title: (data['title'] as String?) ?? 'Reminder',
+        date: _toDate(data['date']) ?? DateTime.now(),
+        time: (data['time'] as String?) ?? '09:00',
+        enabled: data['enabled'] as bool? ?? true,
+        createdAt: _toDate(data['createdAt']),
+      );
+    }).toList();
+  }
+
+  Future<void> updateReminderEnabled({
+    required String reminderId,
+    required bool enabled,
+  }) async {
+    await _remindersCollection().doc(reminderId).update({'enabled': enabled});
+  }
+
+  Future<void> deleteReminder(String reminderId) async {
+    await _remindersCollection().doc(reminderId).delete();
+  }
+
+  Future<ReminderModel?> getNextUpcomingReminder() async {
+    final reminders = await getReminders();
+    final now = DateTime.now();
+    final upcoming = reminders.where((reminder) {
+      return reminder.enabled && !reminder.scheduledAt.isBefore(now);
+    }).toList()
+      ..sort((a, b) => a.scheduledAt.compareTo(b.scheduledAt));
+
+    if (upcoming.isEmpty) {
+      return null;
+    }
+    return upcoming.first;
   }
 
   DateTime? _toDate(dynamic value) {

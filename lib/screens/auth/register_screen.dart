@@ -81,8 +81,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
         child: ListView(
           padding: const EdgeInsets.all(AppConstants.defaultPadding),
           children: [
+            const SizedBox(height: 8),
             const Center(child: WellnessHeroIcon()),
-            const SizedBox(height: 20),
+            const SizedBox(height: 24),
             Text(
               'Create your account',
               textAlign: TextAlign.center,

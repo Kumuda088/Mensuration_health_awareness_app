@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../utils/constants.dart';
+import 'app_icon_badge.dart';
 
 /// Friendly empty or coming-soon state used until Firebase data exists.
 class AppEmptyState extends StatelessWidget {
@@ -21,15 +21,10 @@ class AppEmptyState extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
         child: Column(
           children: [
-            CircleAvatar(
-              radius: 28,
-              backgroundColor: AppColors.blush.withValues(alpha: 0.12),
-              foregroundColor: AppColors.blush,
-              child: Icon(icon, size: 28),
-            ),
+            AppIconBadge(icon: icon, size: 48),
             const SizedBox(height: 16),
             Text(
               title,

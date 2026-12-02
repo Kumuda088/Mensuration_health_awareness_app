@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../services/auth_service.dart';
+import '../../services/firestore_service.dart';
 import '../../utils/constants.dart';
+import '../../widgets/app_icon_badge.dart';
+import '../../widgets/insight_card.dart';
 import '../../widgets/responsive_body.dart';
 import '../auth/login_screen.dart';
 import 'edit_profile_screen.dart';
@@ -17,7 +20,39 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends State<ProfileScreen> {
   final _authService = AuthService();
+  final _firestoreService = FirestoreService();
   bool _isLoggingOut = false;
+  String _name = 'User';
+  String _email = 'No email';
+
+  @override
+  void initState() {
+    super.initState();
+    _loadProfile();
+  }
+
+  Future<void> _loadProfile() async {
+    final user = _authService.currentUser;
+    var name = user?.displayName?.trim() ?? '';
+    final email = user?.email ?? 'No email';
+
+    if (name.isEmpty && user != null) {
+      try {
+        final data = await _firestoreService.getCurrentUserProfile();
+        name = (data?['name'] as String?)?.trim() ?? '';
+      } catch (_) {
+        // Keep the Auth name/email if Firestore is unavailable.
+      }
+    }
+
+    if (!mounted) {
+      return;
+    }
+    setState(() {
+      _name = name.isEmpty ? 'User' : name;
+      _email = email;
+    });
+  }
 
   Future<void> _logout() async {
     setState(() => _isLoggingOut = true);
@@ -44,11 +79,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final user = _authService.currentUser;
-    final name = user?.displayName?.trim().isNotEmpty == true
-        ? user!.displayName!
-        : 'User';
-    final email = user?.email ?? 'No email';
+    final name = _name;
+    final email = _email;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Profile')),
@@ -63,7 +95,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   children: [
                     CircleAvatar(
                       radius: 32,
-                      backgroundColor: AppColors.blush.withValues(alpha: 0.15),
+                      backgroundColor: AppColors.blushSoft,
                       foregroundColor: AppColors.blush,
                       child: Text(
                         name.substring(0, 1).toUpperCase(),
@@ -78,9 +110,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(name, style: Theme.of(context).textTheme.titleLarge),
+                          Text(
+                            name,
+                            style: Theme.of(context).textTheme.titleLarge,
+                          ),
                           const SizedBox(height: 4),
-                          Text(email, style: Theme.of(context).textTheme.bodyMedium),
+                          Text(
+                            email,
+                            style: Theme.of(context).textTheme.bodyMedium,
+                          ),
                         ],
                       ),
                     ),
@@ -88,12 +126,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 20),
             Card(
               child: Column(
                 children: [
                   ListTile(
-                    leading: const Icon(Icons.edit_outlined),
+                    leading: const AppIconBadge(icon: Icons.edit_outlined),
                     title: const Text('Edit profile'),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () async {
@@ -104,13 +142,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                       );
                       if (mounted) {
-                        setState(() {});
+                        await _loadProfile();
                       }
                     },
                   ),
-                  const Divider(height: 1),
+                  const Divider(),
                   ListTile(
-                    leading: const Icon(Icons.lock_outline),
+                    leading: const AppIconBadge(icon: Icons.lock_outline),
                     title: const Text('Privacy'),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () {
@@ -120,10 +158,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       );
                     },
                   ),
-                  const Divider(height: 1),
+                  const Divider(),
                   ListTile(
-                    leading: const Icon(Icons.notifications_outlined),
-                    title: const Text('Notification settings'),
+                    leading: const AppIconBadge(icon: Icons.notifications_outlined),
+                    title: const Text('Reminders'),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () {
                       Navigator.push(
@@ -137,7 +175,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ],
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 16),
+            const InsightCard(
+              icon: Icons.lock_outline,
+              title: 'Privacy',
+              message:
+                  'Period logs, symptom logs, and reminders are saved under your signed-in account. Other users cannot see this data.',
+            ),
+            const SizedBox(height: 24),
             FilledButton.tonal(
               onPressed: _isLoggingOut ? null : _logout,
               child: _isLoggingOut

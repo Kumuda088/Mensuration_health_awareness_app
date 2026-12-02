@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../utils/constants.dart';
+import 'app_icon_badge.dart';
 
 /// Card used for cycle insights and education summaries.
 class InsightCard extends StatelessWidget {
@@ -23,10 +24,9 @@ class InsightCard extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            CircleAvatar(
-              backgroundColor: AppColors.lavender.withValues(alpha: 0.25),
-              foregroundColor: AppColors.blush,
-              child: Icon(icon),
+            AppIconBadge(
+              icon: icon,
+              backgroundColor: AppColors.blushSoft,
             ),
             const SizedBox(width: 12),
             Expanded(

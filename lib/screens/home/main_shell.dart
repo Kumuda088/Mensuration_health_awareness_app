@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../utils/constants.dart';
 import '../../widgets/responsive_body.dart';
 import '../analytics/cycle_analytics_screen.dart';
 import '../education/health_education_screen.dart';
@@ -18,6 +19,7 @@ class MainShell extends StatefulWidget {
 }
 
 class _MainShellState extends State<MainShell> {
+  final _homeKey = GlobalKey<HomeScreenState>();
   late int _index;
 
   static const _destinations = [
@@ -54,10 +56,20 @@ class _MainShellState extends State<MainShell> {
     _index = widget.initialIndex;
   }
 
+  void _selectTab(int value) {
+    final returningHome = value == 0 && _index != 0;
+    setState(() => _index = value);
+    if (returningHome) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _homeKey.currentState?.reload();
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final pages = [
-      const HomeScreen(),
+      HomeScreen(key: _homeKey, isActive: _index == 0),
       const PeriodTrackingScreen(),
       const CycleAnalyticsScreen(),
       const HealthEducationScreen(),
@@ -70,9 +82,7 @@ class _MainShellState extends State<MainShell> {
           children: [
             NavigationRail(
               selectedIndex: _index,
-              onDestinationSelected: (value) {
-                setState(() => _index = value);
-              },
+              onDestinationSelected: _selectTab,
               labelType: NavigationRailLabelType.all,
               destinations: const [
                 NavigationRailDestination(
@@ -111,12 +121,19 @@ class _MainShellState extends State<MainShell> {
 
     return Scaffold(
       body: IndexedStack(index: _index, children: pages),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        destinations: _destinations,
-        onDestinationSelected: (value) {
-          setState(() => _index = value);
-        },
+      bottomNavigationBar: Material(
+        color: AppColors.card,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Divider(height: 1),
+            NavigationBar(
+              selectedIndex: _index,
+              destinations: _destinations,
+              onDestinationSelected: _selectTab,
+            ),
+          ],
+        ),
       ),
     );
   }

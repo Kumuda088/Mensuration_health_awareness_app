@@ -60,19 +60,23 @@ class AuthService {
   Future<void> updateDisplayName(String name) async {
     final user = _auth.currentUser;
     if (user == null) {
-      return;
+      throw StateError('Please log in to update your profile.');
     }
 
-    await user.updateDisplayName(name.trim());
+    final trimmed = name.trim();
+    await user.updateDisplayName(trimmed);
     await user.reload();
     await _firestoreService.updateUserName(
       uid: user.uid,
-      name: name.trim(),
+      name: trimmed,
     );
   }
 
   /// Converts Firebase Auth errors into short messages for the UI.
   static String errorMessage(Object error) {
+    if (error is StateError) {
+      return error.message;
+    }
     if (error is FirebaseAuthException) {
       switch (error.code) {
         case 'email-already-in-use':

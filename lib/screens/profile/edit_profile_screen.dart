@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../services/auth_service.dart';
+import '../../services/firestore_service.dart';
 import '../../utils/constants.dart';
 import '../../utils/validators.dart';
 import '../../widgets/responsive_body.dart';
@@ -24,6 +25,23 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     _nameController = TextEditingController(
       text: _authService.currentUser?.displayName ?? '',
     );
+    _loadNameFromFirestore();
+  }
+
+  Future<void> _loadNameFromFirestore() async {
+    if (_nameController.text.trim().isNotEmpty) {
+      return;
+    }
+    try {
+      final data = await FirestoreService().getCurrentUserProfile();
+      final name = (data?['name'] as String?)?.trim() ?? '';
+      if (!mounted || name.isEmpty) {
+        return;
+      }
+      _nameController.text = name;
+    } catch (_) {
+      // Keep the Auth display name if Firestore is unavailable.
+    }
   }
 
   @override

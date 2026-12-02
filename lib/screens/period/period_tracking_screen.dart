@@ -5,6 +5,7 @@ import '../../services/auth_service.dart';
 import '../../services/firestore_service.dart';
 import '../../utils/constants.dart';
 import '../../utils/date_utils.dart';
+import '../../widgets/app_icon_badge.dart';
 import '../../widgets/app_empty_state.dart';
 import '../../widgets/period_card.dart';
 import '../../widgets/responsive_body.dart';
@@ -285,12 +286,11 @@ class _PeriodTrackingScreenState extends State<PeriodTrackingScreen> {
             ),
             Card(
               child: Padding(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.fromLTRB(8, 8, 8, 12),
                 child: Column(
                   children: [
                     ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      leading: const Icon(Icons.play_arrow_rounded),
+                      leading: const AppIconBadge(icon: Icons.play_arrow_rounded),
                       title: const Text('Period start date'),
                       subtitle: Text(
                         _startDate == null
@@ -302,8 +302,7 @@ class _PeriodTrackingScreenState extends State<PeriodTrackingScreen> {
                     ),
                     const Divider(),
                     ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      leading: const Icon(Icons.stop_rounded),
+                      leading: const AppIconBadge(icon: Icons.stop_rounded),
                       title: const Text('Period end date'),
                       subtitle: Text(
                         _endDate == null
@@ -316,8 +315,7 @@ class _PeriodTrackingScreenState extends State<PeriodTrackingScreen> {
                     if (_duration != null) ...[
                       const Divider(),
                       ListTile(
-                        contentPadding: EdgeInsets.zero,
-                        leading: const Icon(Icons.timelapse),
+                        leading: const AppIconBadge(icon: Icons.timelapse),
                         title: const Text('Duration'),
                         subtitle: Text('$_duration days'),
                       ),
@@ -345,7 +343,7 @@ class _PeriodTrackingScreenState extends State<PeriodTrackingScreen> {
                         color: Colors.white,
                       ),
                     )
-                  : const Text('Save'),
+                  : const Text('Save period'),
             ),
             const SizedBox(height: 28),
             const SectionHeader(

@@ -14,12 +14,14 @@ import 'screens/profile/privacy_screen.dart';
 import 'screens/profile/profile_screen.dart';
 import 'screens/symptoms/symptom_tracking_screen.dart';
 import 'services/firebase_service.dart';
+import 'services/notification_service.dart';
 import 'utils/app_theme.dart';
 import 'utils/constants.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await FirebaseService.initialize();
+  await NotificationService.instance.initialize();
   runApp(const MenstrualHealthApp());
 }
 

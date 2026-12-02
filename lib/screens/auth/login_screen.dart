@@ -75,9 +75,9 @@ class _LoginScreenState extends State<LoginScreen> {
           child: ListView(
             padding: const EdgeInsets.all(AppConstants.defaultPadding),
             children: [
-              const SizedBox(height: 32),
+              const SizedBox(height: 40),
               const Center(child: WellnessHeroIcon()),
-              const SizedBox(height: 24),
+              const SizedBox(height: 28),
               Text(
                 'Welcome back',
                 textAlign: TextAlign.center,
@@ -85,11 +85,11 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               const SizedBox(height: 8),
               Text(
-                'A calm space to track your cycle and learn about menstrual health.',
+                'Sign in to privately track your cycle and access health education.',
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
-              const SizedBox(height: 32),
+              const SizedBox(height: 36),
               Form(
                 key: _formKey,
                 child: Column(

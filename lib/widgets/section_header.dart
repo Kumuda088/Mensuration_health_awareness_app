@@ -36,27 +36,16 @@ class WellnessHeroIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 96,
-      height: 96,
+      width: 80,
+      height: 80,
       decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [AppColors.blush, AppColors.lavender, AppColors.peach],
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.blush.withValues(alpha: 0.28),
-            blurRadius: 16,
-            offset: const Offset(0, 8),
-          ),
-        ],
+        color: AppColors.blushSoft,
+        borderRadius: BorderRadius.circular(24),
       ),
       child: const Icon(
-        Icons.spa_rounded,
-        color: Colors.white,
-        size: 44,
+        Icons.favorite_outline_rounded,
+        color: AppColors.blush,
+        size: 36,
       ),
     );
   }

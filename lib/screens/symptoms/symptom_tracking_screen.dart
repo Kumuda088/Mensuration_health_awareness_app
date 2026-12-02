@@ -5,6 +5,7 @@ import '../../services/auth_service.dart';
 import '../../services/firestore_service.dart';
 import '../../utils/constants.dart';
 import '../../utils/date_utils.dart';
+import '../../widgets/app_icon_badge.dart';
 import '../../widgets/app_empty_state.dart';
 import '../../widgets/responsive_body.dart';
 import '../../widgets/section_header.dart';
@@ -247,8 +248,7 @@ class _SymptomTrackingScreenState extends State<SymptomTrackingScreen> {
             ),
             Card(
               child: ListTile(
-                contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-                leading: const Icon(Icons.calendar_today_outlined),
+                leading: const AppIconBadge(icon: Icons.calendar_today_outlined),
                 title: const Text('Date'),
                 subtitle: Text(AppDateUtils.formatDate(_date)),
                 trailing: const Icon(Icons.chevron_right),
